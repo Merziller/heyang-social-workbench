@@ -1,0 +1,21 @@
+Heyang Relay MV3 (禾杨星桥插件)
+Copyright (c) 2026 绍兴市柯桥区禾杨智绘软件开发工作室（禾杨智绘） & Merziller（子墨）
+Official Contact: WeChat Merziller | QQ 1411574209 | Email k26789228@gmail.com
+
+Clean-Room Independent Authorship Notice
+========================================
+This browser extension, including its Manifest V3 configuration, service worker,
+relay protocol library, dual-mode safety guard, humanized input engine,
+platform content adapters, popup interface, and procedurally generated geometric
+icons, is 100% independently authored from scratch under the MIT License.
+
+No third-party extension source code, stylesheets, icon assets, or copyrighted
+copy were copied, forked, or derived.
+
+Safety Posture Notice
+=====================
+1. Loopback-only local relay communication (127.0.0.1 / localhost).
+2. Strict fail-closed draft-only safety lock when paired with public workbench
+   (server_mode = "social_draft_only").
+3. Dual explicit authorization required before any experimental confirmation
+   flow is permitted in private multi-window pool mode (server_mode = "matrix_pool").

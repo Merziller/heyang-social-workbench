@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "heyang-social-workbench": {
+      "command": "node",
+      "args": ["./bin/heyang-social-cli.mjs", "--mcp-stdio"],
+      "env": {
+        "SOCIAL_HOST": "127.0.0.1",
+        "SOCIAL_PORT": "43130",
+        "SOCIAL_MCP_PORT": "43131"
+      }
+    }
+  }
+}

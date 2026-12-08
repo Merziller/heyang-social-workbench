@@ -1,0 +1,277 @@
+/* ==========================================================================
+   禾杨推流工坊 · 「光影编辑室 Lumina Press」V4 视觉令牌系统
+   暗境：暗夜纸墨 Obsidian Press（深邃黑曜石 + 琥珀灼金 + 半透明暗夜琉璃）
+   明境：晨曦棱镜画廊 Prism Atelier（冰川雾白 + 物理磨砂琉璃 + 光学钴蓝 + 棱镜灼琥珀）
+   零外部 CDN · 对比度 >= 13:1 · 严禁满屏扎眼旋转流光框
+   ========================================================================== */
+
+:root {
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-editorial: "PingFang SC", "Microsoft YaHei UI", "Hiragino Sans GB", Georgia, serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --rail-width: 74px;
+  --topbar-height: 50px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 360ms;
+}
+
+/* ---------------- 暗境：「暗夜纸墨 · Obsidian Press」 ---------------- */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0B0C11;
+  --bg-rail: rgba(14, 16, 22, 0.80);
+  --bg-topbar: rgba(13, 15, 21, 0.74);
+  --bg-surface: rgba(18, 20, 26, 0.76);
+  --bg-surface-solid: rgba(20, 22, 30, 0.92);
+  --bg-elevated: rgba(28, 31, 41, 0.86);
+  --bg-inset: rgba(11, 13, 19, 0.60);
+  --bg-stage: rgba(13, 15, 22, 0.74);
+
+  --bg-scrim-gradient: linear-gradient(
+    158deg,
+    rgba(9, 10, 15, 0.56) 0%,
+    rgba(11, 12, 18, 0.44) 48%,
+    rgba(8, 9, 14, 0.66) 100%
+  );
+  --card-blur: blur(18px) saturate(135%);
+  --popover-blur: blur(26px) saturate(155%);
+
+  --ink-primary: #F4F0E8;
+  --ink-secondary: #B2ACA2;
+  --ink-muted: #827D75;
+  --ink-inverse: #160B04;
+
+  --accent: #E8874A;
+  --accent-hover: #F29A61;
+  --accent-btn-bg: #E8874A;
+  --accent-btn-hover: #F29B62;
+  --accent-btn-ink: #170C05;
+  --accent-soft: rgba(232, 135, 74, 0.14);
+  --accent-soft-strong: rgba(232, 135, 74, 0.24);
+  --accent-ring: rgba(232, 135, 74, 0.30);
+
+  --bronze: #D2AD72;
+  --bronze-soft: rgba(210, 173, 114, 0.15);
+
+  --ok: #7AC491;
+  --ok-soft: rgba(122, 196, 145, 0.15);
+  --warn: #E7B257;
+  --warn-soft: rgba(231, 178, 87, 0.16);
+  --danger: #E67668;
+  --danger-soft: rgba(230, 118, 104, 0.16);
+
+  --border: rgba(255, 248, 236, 0.09);
+  --border-strong: rgba(255, 248, 236, 0.16);
+  --border-accent: rgba(232, 135, 74, 0.40);
+  --glass-top-edge: rgba(255, 248, 236, 0.09);
+  --hover-sheen: rgba(232, 135, 74, 0.11);
+
+  --shadow-card:
+    inset 0 1px 0 var(--glass-top-edge),
+    0 12px 34px -18px rgba(0, 0, 0, 0.78);
+  --shadow-float:
+    inset 0 1px 0 rgba(255, 248, 236, 0.12),
+    0 24px 60px -14px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(255, 248, 236, 0.10);
+  --shadow-btn: 0 6px 20px -8px rgba(232, 135, 74, 0.58);
+  --backdrop-scrim: rgba(5, 6, 10, 0.62);
+
+  --canvas-aura:
+    radial-gradient(760px 440px at 88% -8%, rgba(232, 135, 74, 0.09), transparent 68%),
+    radial-gradient(560px 380px at 12% 100%, rgba(116, 146, 255, 0.05), transparent 70%);
+}
+
+/* ---------------- 明境：「晨曦棱镜画廊 · Prism Atelier」 ---------------- */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #EEF3F9;
+  --bg-rail: rgba(255, 255, 255, 0.78);
+  --bg-topbar: rgba(248, 251, 255, 0.74);
+  --bg-surface: rgba(255, 255, 255, 0.72);
+  --bg-surface-solid: rgba(255, 255, 255, 0.90);
+  --bg-elevated: rgba(255, 255, 255, 0.88);
+  --bg-inset: rgba(236, 243, 252, 0.66);
+  --bg-stage: rgba(245, 249, 255, 0.76);
+
+  --bg-scrim-gradient: linear-gradient(
+    155deg,
+    rgba(244, 249, 255, 0.38) 0%,
+    rgba(249, 252, 255, 0.28) 50%,
+    rgba(235, 243, 253, 0.42) 100%
+  );
+  --card-blur: blur(22px) saturate(165%);
+  --popover-blur: blur(28px) saturate(180%);
+
+  --ink-primary: #0F172A;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --ink-inverse: #FFFFFF;
+
+  --accent: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-btn-bg: #1D4ED8;
+  --accent-btn-hover: #1E40AF;
+  --accent-btn-ink: #FFFFFF;
+  --accent-soft: rgba(29, 78, 216, 0.10);
+  --accent-soft-strong: rgba(29, 78, 216, 0.18);
+  --accent-ring: rgba(29, 78, 216, 0.24);
+
+  --bronze: #C26B27;
+  --bronze-soft: rgba(194, 107, 39, 0.12);
+
+  --ok: #15803D;
+  --ok-soft: rgba(21, 128, 61, 0.11);
+  --warn: #B45309;
+  --warn-soft: rgba(180, 83, 9, 0.12);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.11);
+
+  --border: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.15);
+  --border-accent: rgba(29, 78, 216, 0.34);
+  --glass-top-edge: rgba(255, 255, 255, 0.92);
+  --hover-sheen: rgba(29, 78, 216, 0.09);
+
+  --shadow-card:
+    inset 0 1px 0 var(--glass-top-edge),
+    0 10px 28px -16px rgba(15, 36, 74, 0.16),
+    0 2px 6px -2px rgba(15, 36, 74, 0.05);
+  --shadow-float:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 24px 56px -14px rgba(15, 36, 74, 0.24),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+  --shadow-btn: 0 8px 20px -8px rgba(29, 78, 216, 0.48);
+  --backdrop-scrim: rgba(15, 23, 42, 0.28);
+
+  --canvas-aura:
+    radial-gradient(760px 440px at 86% -6%, rgba(29, 78, 216, 0.06), transparent 68%),
+    radial-gradient(520px 360px at 14% 100%, rgba(194, 107, 39, 0.05), transparent 72%);
+}
+
+/* ---------------- 静谧档无动效覆写 ---------------- */
+html[data-motion="still"] *,
+html[data-motion="still"] *::before,
+html[data-motion="still"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* ---------------- 全局基底归一化 ---------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  background-image: var(--canvas-aura);
+  background-attachment: fixed;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+::selection {
+  background: var(--accent-soft-strong);
+  color: var(--ink-primary);
+}
+
+/* 优雅极细滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted-text {
+  color: var(--ink-secondary);
+}
+
+.subtle-text {
+  color: var(--ink-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

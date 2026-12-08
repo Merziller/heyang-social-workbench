@@ -1,0 +1,66 @@
+{
+  "name": "heyang-social-workbench",
+  "version": "1.0.0",
+  "description": "禾杨推流工坊 (Heyang Social CLI Workbench) — 抖音官方 CLI + 全网开源社媒 AI 运营工作台：100% 原创「光影编辑室 · Lumina Press」暗/昼双境与 3D 声画光波场 Canvas 舞台、开放式多模型 AI 算力路由（DeepSeek/OpenAI/通义/智谱/硅基流动/OpenRouter/New API/Ollama/本机 Magpie + 后台批跑防烧钱护栏）、悬浮多轮 AI 创作副驾、抖音 2s/5s 留存诊断、3:4 图文工厂 (Gate 2 AI 批产 + 高清 PNG 导出)、知乎右豹 2h 闭环、网盘拉新挂链协同、洁净室 MV3 纯草稿箱扩展与双模 MCP Server。",
+  "license": "MIT",
+  "author": "绍兴市柯桥区禾杨智绘软件开发工作室（禾杨智绘） & Merziller（子墨） <k26789228@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Merziller/heyang-social-workbench.git"
+  },
+  "homepage": "https://github.com/Merziller/heyang-social-workbench#readme",
+  "bugs": {
+    "url": "https://github.com/Merziller/heyang-social-workbench/issues"
+  },
+  "type": "module",
+  "main": "./server/http-server.mjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "heyang-social": "./bin/heyang-social-cli.mjs",
+    "heyang-social-mcp": "./bin/heyang-social-cli.mjs"
+  },
+  "files": [
+    "bin",
+    "server",
+    "scripts",
+    "web",
+    "extension",
+    ".claude-plugin",
+    ".mcp.json",
+    ".env.example",
+    "SKILL.md",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "NOTICE",
+    "start-workbench.bat",
+    "bootstrap-env.bat"
+  ],
+  "scripts": {
+    "start": "node ./bin/heyang-social-cli.mjs",
+    "mcp:stdio": "node ./bin/heyang-social-cli.mjs --mcp-stdio",
+    "test": "node --test ./tests/*.test.mjs",
+    "guard": "node ./scripts/release-guard.mjs",
+    "check-deps": "node ./scripts/bootstrap-deps.mjs --check",
+    "setup-deps": "node ./scripts/bootstrap-deps.mjs --install",
+    "build:portable": "node ./scripts/build-portable-green-zip.mjs"
+  },
+  "keywords": [
+    "heyang",
+    "douyin-open-cli",
+    "social-media",
+    "ai-agent",
+    "mcp",
+    "mcp-server",
+    "zhihu",
+    "xiaohongshu",
+    "bilibili",
+    "xurl",
+    "gh",
+    "retention-analytics",
+    "draft-only",
+    "open-source"
+  ]
+}

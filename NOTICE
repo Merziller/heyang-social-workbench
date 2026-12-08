@@ -1,0 +1,33 @@
+NOTICE — 禾杨推流工坊 (Heyang Social CLI Workbench)
+
+Copyright (c) 2026 绍兴市柯桥区禾杨智绘软件开发工作室（禾杨智绘） & Merziller（子墨）
+Official Contact:
+  WeChat : Merziller
+  QQ     : 1411574209
+  Email  : k26789228@gmail.com
+  GitHub : https://github.com/Merziller/heyang-social-workbench
+
+--------------------------------------------------------------------
+1. Clean-Room & Originality Statement
+--------------------------------------------------------------------
+All backend code, frontend UI, MCP server, database schemas, and the
+bundled Heyang Relay MV3 browser extension in this repository are
+100% original clean-room implementations authored under the MIT License.
+
+--------------------------------------------------------------------
+2. External Official & Open-Source CLIs (Orchestrated as Subprocesses)
+--------------------------------------------------------------------
+This workbench does not bundle third-party proprietary platform code.
+It optionally invokes user-installed official/open-source CLI tools
+in isolated subprocesses (`child_process.execFile` with `shell: false`):
+
+- Douyin Open Platform Official CLI (`douyin-open-cli`) — ByteDance / Douyin Open Platform
+- X Official API v2 CLI (`xurl`) — xdevplatform/xurl
+- GitHub Official CLI (`gh`) — cli/cli (MIT)
+- Bilibili Uploader (`biliup` / `biliup-rs`) — biliup community (MIT/Apache-2.0)
+- Optional community CLIs (`zhihu-cli`, `xiaohongshu-mcp`, `opencli`, `social-auto-upload`)
+
+All trademarks and brand names belong to their respective owners.
+Users must comply with each platform's Terms of Service and rate limits.
+The public edition permanently enforces `draft_only` safety lock to
+protect creator accounts.

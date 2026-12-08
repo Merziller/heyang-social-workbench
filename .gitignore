@@ -1,0 +1,31 @@
+# Runtime & Local Data (Never commit!)
+data/
+logs/
+.tmp/
+tmp/
+dist/
+dist-release/
+runtime/
+node_modules/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.key
+.vault.key
+vault.key
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.pid
+*.tgz
+*.zip

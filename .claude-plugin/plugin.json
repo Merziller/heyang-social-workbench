@@ -1,0 +1,29 @@
+{
+  "name": "heyang-social-workbench",
+  "version": "1.0.0",
+  "description": "禾杨推流工坊 (Heyang Social CLI Workbench) — 抖音官方 CLI + 全网开源社媒 AI 运营工作台：6 席 AI Agent 推流战队、抖音 2s/5s 留存三源复盘与免费 AI 诊断 (allow_paid_fallback=false)、3:4 批量图文工厂 (Gate 2)、知乎右豹 2h 回填闭环、云盘工坊 (:43120) 协同、洁净室 MV3 草稿箱桥接与双模 MCP Server。",
+  "author": {
+    "name": "Merziller（子墨） · 绍兴市柯桥区禾杨智绘软件开发工作室（禾杨智绘）",
+    "email": "k26789228@gmail.com",
+    "url": "https://github.com/Merziller/heyang-social-workbench"
+  },
+  "homepage": "https://github.com/Merziller/heyang-social-workbench#readme",
+  "repository": "https://github.com/Merziller/heyang-social-workbench",
+  "license": "MIT",
+  "keywords": [
+    "douyin-open-cli",
+    "social-media",
+    "ai-agent",
+    "retention-analytics",
+    "zhihu",
+    "xiaohongshu",
+    "xurl",
+    "github-cli",
+    "mcp",
+    "antigravity",
+    "claude-code",
+    "draft-only"
+  ],
+  "skills": "./SKILL.md",
+  "mcpServers": "./.mcp.json"
+}

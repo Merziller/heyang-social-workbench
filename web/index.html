@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-motion="vibrant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>禾杨推流工坊 · 光影编辑室</title>
+  <meta name="description" content="禾杨推流工坊 — 独立创作者光影编辑室：抖音留存诊室、3:4 高清图文制片、多平台草稿改写与开放式多模型 AI 算力工作台。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect x='2' y='2' width='32' height='32' rx='10' fill='%230C0D10' stroke='%23E8874A' stroke-width='2'/%3E%3Ccircle cx='18' cy='18' r='8.5' stroke='%23E8874A' stroke-width='1.8'/%3E%3Ccircle cx='18' cy='18' r='3' fill='%23E8874A'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/press-tokens.css" />
+  <link rel="stylesheet" href="/css/press-shell.css" />
+  <link rel="stylesheet" href="/css/press-components.css" />
+</head>
+<body>
+  <div class="press-app" id="press-app">
+    <!-- 左侧 74px 磨砂纵轨（移动端自动转为优雅底部导航条） -->
+    <aside class="press-rail" aria-label="主导航">
+      <button type="button" class="rail-brand" id="rail-brand-btn" title="禾杨推流工坊 · 光影编辑室" aria-label="返回工作台">
+        <span class="rail-brand-mark" id="brand-mark-slot"></span>
+      </button>
+
+      <nav class="rail-nav" id="rail-nav">
+        <button type="button" class="rail-item is-active" data-tab="home" aria-current="page" title="工作台 (快捷键 1)">
+          <span class="rail-icon" data-icon="studio"></span>
+          <span class="rail-label">工作台</span>
+        </button>
+        <button type="button" class="rail-item" data-tab="douyin" title="复盘 (快捷键 2)">
+          <span class="rail-icon" data-icon="pulse"></span>
+          <span class="rail-label">复盘</span>
+        </button>
+        <button type="button" class="rail-item" data-tab="create" title="制片 (快捷键 3)">
+          <span class="rail-icon" data-icon="frame"></span>
+          <span class="rail-label">制片</span>
+        </button>
+        <button type="button" class="rail-item" data-tab="publish" title="分发 (快捷键 4)">
+          <span class="rail-icon" data-icon="send"></span>
+          <span class="rail-label">分发</span>
+        </button>
+        <button type="button" class="rail-item" data-tab="settings" title="设置 (快捷键 5)">
+          <span class="rail-icon" data-icon="sliders"></span>
+          <span class="rail-label">设置</span>
+        </button>
+      </nav>
+
+      <div class="rail-foot">
+        <div class="rail-live-dot" id="rail-live-dot" title="实时状态已连接">
+          <span class="dot-core"></span>
+        </div>
+        <button type="button" class="rail-kbd-btn" id="rail-copilot-btn" title="呼出 AI 创作副驾 (Ctrl+K)" aria-label="呼出 AI 创作副驾">
+          <span>⌘K</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 右侧主视口区域 -->
+    <div class="press-viewport">
+      <!-- 顶部 50px 物理磨砂琉璃状态条 -->
+      <header class="press-topbar">
+        <div class="topbar-heading">
+          <h1 class="topbar-title" id="topbar-title">工作台</h1>
+          <span class="topbar-sep" aria-hidden="true">·</span>
+          <p class="topbar-sub" id="topbar-sub">今日增长 4 步接力、3D 声画光波场与实时运营摘要</p>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="model-capsule" id="topbar-model-btn" title="点击原地自由切换全站或副驾 AI 模型">
+            <span class="capsule-dot" id="topbar-model-dot"></span>
+            <span class="capsule-text" id="topbar-model-text">正在读取模型…</span>
+            <span class="capsule-chev" id="topbar-model-chev"></span>
+          </button>
+
+          <button type="button" class="icon-pill-btn scene-pill-btn" id="scene-next-btn" title="切换下一张艺术氛围背景" aria-label="切换背景场景">
+            <span class="icon-slot" id="scene-next-icon"></span>
+            <span class="scene-btn-text">换景</span>
+          </button>
+
+          <button type="button" class="icon-pill-btn" id="theme-toggle-btn" title="切换暗夜纸墨 / 晨曦棱镜画廊" aria-label="切换明暗主题">
+            <span class="icon-slot" id="theme-toggle-icon"></span>
+            <span class="theme-toggle-text" id="theme-toggle-text">晨曦明境</span>
+          </button>
+
+          <button type="button" class="copilot-trigger-btn" id="topbar-copilot-btn" title="打开 AI 创作副驾 (Ctrl+K)">
+            <span class="icon-slot" id="topbar-copilot-icon"></span>
+            <span>AI 副驾</span>
+            <kbd class="keycap">Ctrl+K</kbd>
+          </button>
+        </div>
+      </header>
+
+      <!-- 宽阔紧凑的主画布 -->
+      <main class="press-main" id="press-main" tabindex="-1">
+        <div class="press-container" id="view-host">
+          <div class="boot-placeholder">
+            <div class="boot-spinner"></div>
+            <p>正在进入光影编辑室…</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 全局悬浮滑出式「AI 创作副驾抽屉」 -->
+  <div class="copilot-backdrop" id="copilot-backdrop" aria-hidden="true"></div>
+  <aside class="copilot-drawer" id="copilot-drawer" aria-label="AI 创作副驾" aria-hidden="true">
+    <header class="drawer-header">
+      <div class="drawer-title-group">
+        <span class="drawer-eyebrow">LUMINA COPILOT</span>
+        <div class="drawer-title-row">
+          <h2>AI 创作副驾</h2>
+          <div class="drawer-model-wrap">
+            <button type="button" class="drawer-model-tag" id="drawer-model-btn" title="点击原地自由选择本次对话或全站模型">
+              <span class="dot"></span>
+              <span class="drawer-override-pill" id="drawer-override-pill" hidden>临时</span>
+              <span class="tag-name" id="drawer-model-name">读取中…</span>
+              <span class="capsule-chev" id="drawer-model-chev"></span>
+            </button>
+            <button type="button" class="drawer-override-reset" id="drawer-override-reset" title="恢复跟随全站默认主模型" aria-label="恢复跟随全站默认" hidden></button>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-head-actions">
+        <button type="button" class="ghost-icon-btn" id="drawer-clear-btn" title="清空对话上下文" aria-label="清空对话上下文"></button>
+        <button type="button" class="ghost-icon-btn" id="drawer-close-btn" title="关闭 (Esc)" aria-label="关闭抽屉"></button>
+      </div>
+    </header>
+
+    <div class="drawer-quick-strip" id="drawer-quick-strip">
+      <button type="button" class="quick-chip" data-copilot-action="diagnose_latest">复盘最近抖音</button>
+      <button type="button" class="quick-chip" data-copilot-action="create_cards">出 3:4 试跑卡</button>
+      <button type="button" class="quick-chip" data-copilot-action="pick_pan_guide">挑 10GB 网盘包</button>
+      <button type="button" class="quick-chip" data-copilot-action="prepare_draft">改写 5 平台草稿</button>
+    </div>
+
+    <div class="drawer-messages" id="drawer-messages" role="log" aria-live="polite"></div>
+
+    <form class="drawer-composer" id="drawer-form">
+      <textarea
+        id="drawer-input"
+        rows="2"
+        placeholder="说出你的想法，或追问润色上一轮文案（Enter 发送，Shift+Enter 换行）"
+        autocomplete="off"
+      ></textarea>
+      <div class="composer-foot">
+        <span class="composer-hint">支持连续追问与临时切模 · 全流程仅存草稿护号</span>
+        <button type="submit" class="btn btn-primary btn-sm" id="drawer-send-btn">发送</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- 3:4 高清卡片放大灯箱 -->
+  <div class="lightbox-overlay" id="lightbox-overlay" aria-hidden="true">
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <header class="lightbox-head">
+        <div>
+          <h3 id="lightbox-title">3:4 制片高清预览</h3>
+          <p id="lightbox-sub" class="muted-text"></p>
+        </div>
+        <div class="lightbox-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="lightbox-download-btn">导出高清 PNG</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="lightbox-close-btn">关闭</button>
+        </div>
+      </header>
+      <div class="lightbox-body" id="lightbox-body"></div>
+    </div>
+  </div>
+
+  <!-- 全局轻提示堆栈 -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

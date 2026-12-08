@@ -1,0 +1,16 @@
+{
+  "name": "heyang-relay-mv3",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Heyang Relay MV3 (禾杨星桥插件) - 100% Clean-Room Manifest V3 draft-safe relay extension for Heyang Social CLI Workbench and Nexus Matrix.",
+  "license": "MIT",
+  "author": "绍兴市柯桥区禾杨智绘软件开发工作室（禾杨智绘） & Merziller（子墨）",
+  "scripts": {
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "sync:nexus": "node scripts/sync-to-nexus.mjs",
+    "test": "node --test tests/extension.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "manifest_version": 3,
+  "name": "Heyang Relay MV3 · 禾杨星桥",
+  "short_name": "禾杨星桥",
+  "version": "1.0.0",
+  "description": "100% Clean-Room 本地回环草稿桥接扩展，适配《禾杨推流工坊》公开安全草稿锁与《矩阵中枢》多窗隔离连接池。",
+  "author": "绍兴市柯桥区禾杨智绘软件开发工作室（禾杨智绘） & Merziller（子墨）",
+  "minimum_chrome_version": "110",
+  "icons": {
+    "16": "assets/icon-16.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "action": {
+    "default_title": "Heyang Relay MV3 · 禾杨星桥",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://creator.xiaohongshu.com/*",
+    "https://www.rednote.com/*",
+    "https://rednote.com/*",
+    "https://zhuanlan.zhihu.com/*",
+    "https://www.zhihu.com/creator*",
+    "https://mp.weixin.qq.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://member.bilibili.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://creator.xiaohongshu.com/*",
+        "https://www.rednote.com/*",
+        "https://rednote.com/*"
+      ],
+      "js": [
+        "lib/safety-guard.js",
+        "lib/humanizer.js",
+        "content/platforms/xiaohongshu.js",
+        "content/bridge.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://zhuanlan.zhihu.com/*",
+        "https://www.zhihu.com/creator*"
+      ],
+      "js": [
+        "lib/safety-guard.js",
+        "lib/humanizer.js",
+        "content/platforms/zhihu.js",
+        "content/bridge.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://mp.weixin.qq.com/*"
+      ],
+      "js": [
+        "lib/safety-guard.js",
+        "lib/humanizer.js",
+        "content/platforms/wechat-mp.js",
+        "content/bridge.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "lib/safety-guard.js",
+        "lib/humanizer.js",
+        "content/platforms/x-twitter.js",
+        "content/bridge.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://member.bilibili.com/*"
+      ],
+      "js": [
+        "lib/safety-guard.js",
+        "lib/humanizer.js",
+        "content/platforms/bilibili.js",
+        "content/bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
